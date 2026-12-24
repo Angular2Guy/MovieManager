@@ -14,6 +14,8 @@ package ch.xxx.moviemanager.adapter.client;
 
 import java.net.URI;
 import java.util.Arrays;
+import java.util.Objects;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -93,12 +95,12 @@ public class MovieDbRestClientBean implements MovieDbRestClient {
 		WrapperMovieDto wrMovie = this.restClient.get().uri(URI.create(String.format(
 				"https://api.themoviedb.org/3/search/movie?api_key=%s&language=en-US&query=%s&page=1&include_adult=false",
 				moviedbkey, queryStr))).retrieve().body(WrapperMovieDto.class);
-		MovieDto[] movieArray = Arrays.stream(wrMovie.getResults()).map(movieDto -> {
+		MovieDto[] movieArray = Arrays.stream(Optional.ofNullable( wrMovie).stream().map(WrapperMovieDto::getResults).filter(Objects::nonNull).findFirst().orElse(new MovieDto[0])).map(movieDto -> {
 			movieDto.setMovieId(movieDto.getId());
 			movieDto.setId(null);
 			return movieDto;
 		}).toArray(MovieDto[]::new);
-		wrMovie.setResults(movieArray);
+		Optional.ofNullable(wrMovie).ifPresent(value -> value.setResults(movieArray));
 		return wrMovie;
 	}
 }

@@ -35,7 +35,7 @@ public class CronJobs {
 	private final MovieService movieService;
 	private final UserDetailService userService;
 	private final DataMigrationService dataMigrationService;
-	private Environment environment;
+	private final Environment environment;
 
 	public CronJobs(ActorService actorService, MovieService movieService, UserDetailService userService,
 			Environment environment, DataMigrationService dataMigrationService) {

@@ -14,6 +14,7 @@ package ch.xxx.moviemanager.adapter.config;
 
 import javax.sql.DataSource;
 
+import org.hibernate.search.engine.search.predicate.dsl.TypedSearchPredicateFactory;
 import org.hibernate.search.mapper.orm.Search;
 import org.hibernate.search.mapper.orm.session.SearchSession;
 import org.slf4j.Logger;
@@ -67,12 +68,12 @@ public class CronJobConfiguration {
 	}
 
 	private long checkForMovieIndex(SearchSession searchSession) {
-		long movieResults = searchSession.search(Movie.class).where(f -> f.matchAll()).fetchTotalHitCount();		
+		long movieResults = searchSession.search(Movie.class).where(TypedSearchPredicateFactory::matchAll).fetchTotalHitCount();
 		return movieResults;
 	}
 
 	private long checkForActorIndex(SearchSession searchSession) {
-		long actorResults = searchSession.search(Actor.class).where(f -> f.matchAll()).fetchTotalHitCount();		
+		long actorResults = searchSession.search(Actor.class).where(TypedSearchPredicateFactory::matchAll).fetchTotalHitCount();
 		return actorResults;
 	}
 }

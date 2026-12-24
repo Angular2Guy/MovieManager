@@ -30,7 +30,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public class JwtTokenFilter extends GenericFilterBean {
 
-	private JwtTokenService jwtTokenProvider;
+	private final JwtTokenService jwtTokenProvider;
 
 	public JwtTokenFilter(JwtTokenService jwtTokenProvider) {
 		this.jwtTokenProvider = jwtTokenProvider;
@@ -41,7 +41,7 @@ public class JwtTokenFilter extends GenericFilterBean {
 			throws IOException, ServletException {
 
 		Optional<String> tokenOpt = jwtTokenProvider.resolveToken((HttpServletRequest) req);
-		tokenOpt.stream().filter(myToken -> jwtTokenProvider.validateToken(myToken)).findFirst().ifPresentOrElse(
+		tokenOpt.stream().filter(jwtTokenProvider::validateToken).findFirst().ifPresentOrElse(
 				token -> SecurityContextHolder.getContext()
 						.setAuthentication(jwtTokenProvider.getAuthentication(token)),
 				() -> SecurityContextHolder.getContext().setAuthentication(null));

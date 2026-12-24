@@ -53,7 +53,7 @@ public class KafkaConfig {
 //	private static final String GZIP = "gzip";
 //	private static final String ZSTD = "zstd";
 
-	private ProducerFactory<String, String> producerFactory;
+	private final ProducerFactory<String, String> producerFactory;
 	@Value("${kafka.server.name}")
 	private String kafkaServerName;
 	@Value("${spring.kafka.bootstrap-servers}")

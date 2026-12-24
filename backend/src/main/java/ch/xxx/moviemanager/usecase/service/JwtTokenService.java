@@ -13,15 +13,7 @@ package ch.xxx.moviemanager.usecase.service;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Base64;
-import java.util.Collection;
-import java.util.Date;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
@@ -111,7 +103,7 @@ public class JwtTokenService {
 
 	public Authentication getAuthentication(String token) {
 		this.validateToken(token);
-		if (this.getAuthorities(token).stream().filter(role -> role.equals(Role.GUEST)).count() > 0) {
+		if (this.getAuthorities(token).stream().anyMatch(role -> role.equals(Role.GUEST))) {
 			return new UsernamePasswordAuthenticationToken(this.getUsername(token), null);
 		}
 		return new UsernamePasswordAuthenticationToken(this.getUsername(token), "", this.getAuthorities(token));
@@ -132,10 +124,7 @@ public class JwtTokenService {
 	@SuppressWarnings("unchecked")
 	public Collection<Role> getAuthorities(String token) {
 		this.validateToken(token);
-		Collection<Role> roles = new LinkedList<>();
-		for (Role role : Role.values()) {
-			roles.add(role);
-		}
+        Collection<Role> roles = new LinkedList<>(Arrays.asList(Role.values()));
 		Collection<Map<String, String>> rolestrs = (Collection<Map<String, String>>) Jwts.parserBuilder()
 				.setSigningKey(this.jwtTokenKey).build().parseClaimsJws(token).getBody().get("auth");
 		return rolestrs.stream().map(str -> roles.stream()

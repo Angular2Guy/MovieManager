@@ -50,9 +50,9 @@ public class MovieController {
 
 	@RequestMapping(value = "/{title}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public List<MovieDto> getMovieSearch(@RequestHeader(value = HttpHeaders.AUTHORIZATION) String bearerStr,
-			@PathVariable("title") String titleStr) throws InterruptedException {
+			@PathVariable("title") String titleStr) {
 		List<MovieDto> movies = this.service.findMovie(titleStr, bearerStr).stream()
-				.map(m -> this.mapper.convertOnlyMovie(m)).toList();
+				.map(this.mapper::convertOnlyMovie).toList();
 		return movies;
 	}
 
@@ -65,7 +65,7 @@ public class MovieController {
 
 	@RequestMapping(value = "/id/{id}", method = RequestMethod.DELETE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Boolean> deleteMovieById(@RequestHeader(value = HttpHeaders.AUTHORIZATION) String bearerStr,
-			@PathVariable("id") Long id) throws InterruptedException {
+			@PathVariable("id") Long id) {
 		if(id == null || id <= 0) {
 			return new ResponseEntity<Boolean>(false, HttpStatus.BAD_REQUEST);
 		}
@@ -76,14 +76,14 @@ public class MovieController {
 
 	@RequestMapping(value = "/genere/id/{id}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public List<MovieDto> getGeneresById(@RequestHeader(value = HttpHeaders.AUTHORIZATION) String bearerStr,
-			@PathVariable("id") Long id) throws InterruptedException {
+			@PathVariable("id") Long id) {
 		List<MovieDto> movies = this.service.findMoviesByGenereId(id, bearerStr).stream()
 				.map(this.mapper::convertMovieWithGenere).toList();
 		return movies;
 	}
 
 	@RequestMapping(value = "/generes", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-	public List<GenereDto> getGeneres() throws InterruptedException {
+	public List<GenereDto> getGeneres() {
 		List<GenereDto> generes = this.service.findAllGeneres().stream().map(this.mapper::convert).toList();
 		return generes;
 	}

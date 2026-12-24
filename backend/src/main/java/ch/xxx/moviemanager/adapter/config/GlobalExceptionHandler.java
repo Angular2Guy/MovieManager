@@ -37,18 +37,18 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(ImportFailedException.class) 
 	ResponseEntity<Boolean> importFailedHandler(Exception ex, WebRequest request) {
 		super.logger.warn("Import failed.", ex);
-		return new ResponseEntity<Boolean>(Boolean.FALSE, HttpStatus.NOT_ACCEPTABLE);
+		return new ResponseEntity<>(Boolean.FALSE, HttpStatus.NOT_ACCEPTABLE);
 	}
 	
 	@ExceptionHandler(AccessForbiddenException.class)
 	ResponseEntity<Boolean> accessForbiddenHandler(Exception ex, WebRequest request) {
 		super.logger.warn("Access forbidden.", ex);
-		return new ResponseEntity<Boolean>(Boolean.FALSE, HttpStatus.FORBIDDEN);
+		return new ResponseEntity<>(Boolean.FALSE, HttpStatus.FORBIDDEN);
 	}
 	
 	@ExceptionHandler({AccessUnauthorizedException.class, JwtTokenValidationException.class}) 
 	ResponseEntity<Boolean> accessUnauthorizedHandler(Exception ex, WebRequest request) {
 		super.logger.warn("Access unauthorized.", ex);
-		return new ResponseEntity<Boolean>(Boolean.FALSE, HttpStatus.UNAUTHORIZED);
+		return new ResponseEntity<>(Boolean.FALSE, HttpStatus.UNAUTHORIZED);
 	}
 }

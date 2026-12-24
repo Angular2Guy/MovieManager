@@ -99,15 +99,9 @@ public class AuthenticationController {
 			try {
 				this.userDetailService.sendKafkaEvent(dto);
 			} catch (Exception e) {
-				result = new ResponseEntity<Boolean>(Boolean.FALSE, HttpStatus.BAD_REQUEST);
+				result = new ResponseEntity<>(Boolean.FALSE, HttpStatus.BAD_REQUEST);
 			}
 		}
 		return result;
 	}
-
-//	@RequestMapping(value="/updateDB", method=RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-//	public ResponseEntity<Boolean> getUpdateDB() throws InterruptedException {
-//		boolean result = this.service.updateDB();
-//		return new ResponseEntity<Boolean>( result, result ? HttpStatus.OK : HttpStatus.NOT_IMPLEMENTED);	
-//	}
 }

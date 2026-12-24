@@ -39,7 +39,7 @@ public class MovieImportContoller {
 
 	@RequestMapping(value = "/{searchStr}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public List<MovieDto> getMovieImportSearch(@RequestHeader(value = HttpHeaders.AUTHORIZATION) String bearerStr,
-			@PathVariable("searchStr") String searchStr) throws InterruptedException, GeneralSecurityException {
+			@PathVariable("searchStr") String searchStr) throws GeneralSecurityException {
 		List<MovieDto> movies = this.service.findImportMovie(searchStr, bearerStr);
 		return movies;
 	}
@@ -48,7 +48,7 @@ public class MovieImportContoller {
 	public ResponseEntity<Boolean> getMovieImport(@RequestHeader(value = HttpHeaders.AUTHORIZATION) String bearerStr,
 			@PathVariable("movieId") int movieId) throws InterruptedException, GeneralSecurityException {
 		boolean success = this.service.importMovie(movieId, bearerStr);
-		return success ? new ResponseEntity<Boolean>(Boolean.TRUE, HttpStatus.OK)
-				: new ResponseEntity<Boolean>(Boolean.FALSE, HttpStatus.NOT_ACCEPTABLE);
+		return success ? new ResponseEntity<>(Boolean.TRUE, HttpStatus.OK)
+				: new ResponseEntity<>(Boolean.FALSE, HttpStatus.NOT_ACCEPTABLE);
 	}
 }

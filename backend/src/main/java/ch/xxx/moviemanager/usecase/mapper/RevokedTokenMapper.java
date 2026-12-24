@@ -27,7 +27,7 @@ public class RevokedTokenMapper {
 	
 	public RevokedToken convert(RevokedTokenDto dto, Long id) {		
 		RevokedToken entity = new RevokedToken(dto.getName(), dto.getUuid(), dto.getLastLogout());
-		entity.setId(id != null ? id : null);
+		entity.setId(id);
 		return entity;
 	}
 	
