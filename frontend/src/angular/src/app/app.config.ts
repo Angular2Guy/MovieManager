@@ -14,7 +14,6 @@ import { ApplicationConfig, importProvidersFrom } from "@angular/core";
 import { provideRouter } from "@angular/router";
 
 import { routes } from "./app-routing";
-import { provideAnimations } from "@angular/platform-browser/animations";
 import {
   provideHttpClient,
   withInterceptorsFromDi,
@@ -25,7 +24,6 @@ import { NgxServiceModule } from "ngx-simple-charts/base-service";
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideAnimations(),
     importProvidersFrom(
       NgxServiceModule.forRoot({
         tokenRefreshPath: "/rest/auth/refreshToken",
