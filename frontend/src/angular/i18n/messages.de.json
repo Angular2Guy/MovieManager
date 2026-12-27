@@ -122,6 +122,7 @@
     "loading": "Loading",
     "phActorName": "actor-name",
     "searchSearchActorByName": "Search for Actor by Name",
-    "searchFilterMovies": "Filter Movies"
+    "searchFilterMovies": "Filter Movies",
+    "splashWelcome": "Willkommen bei MovieManager"
   }
 }

@@ -1,0 +1,19 @@
+<div class="container">
+  <div
+    class="content"
+    [class.splash-visible]="myState()"
+    i18n="@@splashWelcome"
+  >
+    Welcome to MovieManager
+  </div>
+</div>
+<div class="container">
+  <div class="content" [class.splash-visible]="myState()">
+    <div
+      class="spinner-border text-primary splash-spinner"
+      role="status"
+      aria-hidden="true"
+    ></div>
+    <span class="visually-hidden" i18n="@@loading">Loading</span>
+  </div>
+</div>

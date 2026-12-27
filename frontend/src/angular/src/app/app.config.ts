@@ -34,18 +34,3 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
 };
-
-/*
-// my-library.providers.ts inside the library folder of the services
-import { EnvironmentProviders, importProvidersFrom } from '@angular/core';
-import { MyLibraryModule } from 'my-library';
-
-export interface MyLibraryConfig {
-  apiKey: string;
-  featureEnabled?: boolean;
-}
-
-export function provideMyLibrary(config: MyLibraryConfig): EnvironmentProviders {
-  return importProvidersFrom(MyLibraryModule.forRoot(config));
-}
-*/

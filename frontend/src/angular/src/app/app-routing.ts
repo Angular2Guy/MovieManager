@@ -11,6 +11,7 @@
    limitations under the License.
  */
 import { Routes } from "@angular/router";
+import { SplashComponent } from "./splash/splash.component";
 
 export const routes: Routes = [
   { path: "search", loadComponent: () => import("./search/search.component").then(m => m.SearchComponent) },
@@ -31,5 +32,5 @@ export const routes: Routes = [
         (m) => m.FilterActorsComponent
       ),
   },
-  { path: "**", redirectTo: "/search", pathMatch: "full" },
+  { path: "**", component: SplashComponent },
 ];
